@@ -55,6 +55,11 @@ public abstract class AbstractCodeMining implements ICodeMining {
 	private String label;
 
 	/**
+	 * The placeholder label, see {@link #getPlaceholderLabel()}.
+	 */
+	private volatile String placeholderLabel;
+
+	/**
 	 * The action to execute when mining is clicked and null otherwise.
 	 */
 	private final Consumer<MouseEvent> action;
@@ -94,6 +99,35 @@ public abstract class AbstractCodeMining implements ICodeMining {
 	 */
 	public void setLabel(String label) {
 		this.label= label;
+	}
+
+	/**
+	 * Returns the placeholder label set with {@link #setPlaceholderLabel(String)}.
+	 * <p>
+	 * The placeholder label is only used if this mining implements {@link IPlaceholderCodeMining}.
+	 *
+	 * @return the placeholder label, may be {@code null}.
+	 * @see IPlaceholderCodeMining#getPlaceholderLabel()
+	 * @since 3.32
+	 */
+	public final String getPlaceholderLabel() {
+		return placeholderLabel;
+	}
+
+	/**
+	 * Sets the placeholder label.
+	 * <p>
+	 * The placeholder label is only used if this mining implements {@link IPlaceholderCodeMining}.
+	 * Set it before the mining is returned by
+	 * {@link ICodeMiningProvider#provideCodeMinings(ITextViewer, IProgressMonitor)} and do not
+	 * change it while the mining is not resolved.
+	 *
+	 * @param placeholderLabel the placeholder label, may be {@code null}.
+	 * @see IPlaceholderCodeMining#getPlaceholderLabel()
+	 * @since 3.32
+	 */
+	public final void setPlaceholderLabel(String placeholderLabel) {
+		this.placeholderLabel= placeholderLabel;
 	}
 
 	@Override

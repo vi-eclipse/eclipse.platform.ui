@@ -51,6 +51,16 @@ public interface IPlaceholderCodeMining extends ICodeMining {
 	 * {@code null} and the mining is not yet {@linkplain #isResolved() resolved}.
 	 * <p>
 	 * If the placeholder label is {@code null} or empty, no placeholder is displayed.
+	 * <p>
+	 * This method is called on the UI thread, possibly several times per repaint. Implementations
+	 * must not block the calling thread and may cache the result to avoid repeated computation. The
+	 * returned value must not change while the mining is not resolved, otherwise the reserved space
+	 * will not match the drawn placeholder and will make the line height change when the label is
+	 * set.
+	 * <p>
+	 * Subclasses of {@link AbstractCodeMining} inherit an implementation that returns the value set
+	 * with {@link AbstractCodeMining#setPlaceholderLabel(String)}, which fulfills the requirements
+	 * stated above.
 	 *
 	 * @return the placeholder label, may be {@code null} or empty.
 	 */

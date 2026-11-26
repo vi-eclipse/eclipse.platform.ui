@@ -13,6 +13,7 @@ package org.eclipse.jface.text.tests.codemining;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Iterator;
@@ -51,6 +52,7 @@ import org.eclipse.jface.text.Document;
 import org.eclipse.jface.text.ITextViewer;
 import org.eclipse.jface.text.Position;
 import org.eclipse.jface.text.codemining.ICodeMining;
+import org.eclipse.jface.text.codemining.IPlaceholderCodeMining;
 import org.eclipse.jface.text.codemining.LineHeaderCodeMining;
 import org.eclipse.jface.text.source.AnnotationModel;
 import org.eclipse.jface.text.source.AnnotationPainter;
@@ -450,6 +452,19 @@ public class CodeMiningLineHeaderAnnotationTest {
 		} finally {
 			gc.dispose();
 		}
+	}
+
+	@Test
+	public void testSetPlaceholderLabel() throws Exception {
+		LineHeaderCodeMining mining= new LineHeaderCodeMining(0, document, null) {
+		};
+		assertNull(mining.getPlaceholderLabel());
+
+		mining.setPlaceholderLabel("Placeholder");
+		assertEquals("Placeholder", mining.getPlaceholderLabel());
+
+		IPlaceholderCodeMining placeholderMining= new PlaceholderLineHeaderCodeMining(0, document, null, "Other");
+		assertEquals("Other", placeholderMining.getPlaceholderLabel());
 	}
 
 	private LineHeaderCodeMining unresolvedPlaceholder(String label) throws BadLocationException {

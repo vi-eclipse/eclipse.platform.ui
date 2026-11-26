@@ -21,16 +21,9 @@ import org.eclipse.jface.text.codemining.LineHeaderCodeMining;
  */
 public class PlaceholderLineHeaderCodeMining extends LineHeaderCodeMining implements IPlaceholderCodeMining {
 
-	private final String placeholderLabel;
-
 	public PlaceholderLineHeaderCodeMining(int beforeLineNumber, IDocument document, ICodeMiningProvider provider, String placeholderLabel) throws BadLocationException {
 		super(beforeLineNumber, document, provider);
-		this.placeholderLabel= placeholderLabel;
-	}
-
-	@Override
-	public String getPlaceholderLabel() {
-		return placeholderLabel;
+		setPlaceholderLabel(placeholderLabel);
 	}
 
 }
